@@ -1,15 +1,17 @@
 name: Installer Smoke
 
 on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label. Woodpecker's ci-route sets it (infra ci/route).
+        type: string
+        default: ubuntu-latest
   pull_request:
-  push:
-    branches:
-      - main
-      - master
 
 jobs:
   installer-smoke-ubuntu:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
