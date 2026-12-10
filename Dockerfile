@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
 
 # bd (beads CLI). Creating, updating, closing and commenting on beads from the
 # board, and the swarm and mission views, shell out to `bd` (src/lib/bridge.ts);
@@ -6,7 +6,7 @@
 # tarballs are glibc builds that need fcntl64, which Alpine's gcompat lacks.
 # Keep BD_VERSION equal to claude-agent-service's: every client of the shared
 # beads database moves together (infra docs/runbooks/beads-bd-upgrade.md).
-FROM golang:1.26.9-alpine3.23 AS bd
+FROM golang:1.26.9-alpine3.23@sha256:6750308561953d451210ed1a8086d36c8c8bdcbf672d38d9d0d424b8a7a0216c AS bd
 ARG BD_VERSION=1.3.1
 ARG BD_COMMIT=c1c4b642ac1c08d8c828007a1c2f96e47e43ef7c
 RUN apk add --no-cache gcc g++ musl-dev git \
@@ -16,14 +16,14 @@ RUN apk add --no-cache gcc g++ musl-dev git \
     && /out/bd version
 
 
-FROM node:24-alpine AS deps
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS deps
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev=false
 
 
-FROM node:24-alpine AS builder
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS builder
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -38,7 +38,7 @@ RUN npm run build \
  && npm prune --omit=dev
 
 
-FROM node:24-alpine AS runner
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
