@@ -6,7 +6,7 @@
 # tarballs are glibc builds that need fcntl64, which Alpine's gcompat lacks.
 # Keep BD_VERSION equal to claude-agent-service's: every client of the shared
 # beads database moves together (infra docs/runbooks/beads-bd-upgrade.md).
-FROM golang:1.26.9-alpine3.23@sha256:6750308561953d451210ed1a8086d36c8c8bdcbf672d38d9d0d424b8a7a0216c AS bd
+FROM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS bd
 ARG BD_VERSION=1.3.1
 ARG BD_COMMIT=c1c4b642ac1c08d8c828007a1c2f96e47e43ef7c
 RUN apk add --no-cache gcc g++ musl-dev git \
